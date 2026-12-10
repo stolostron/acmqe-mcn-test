@@ -294,11 +294,12 @@ function get_latest_iib() {
         ERROR "Failed to get OCP version from cluster $cluster"
     fi
 
-    ocp_minor="${ocp_version#4.}"
+    local ocp_major="${ocp_version%%.*}"
+    ocp_minor="${ocp_version#*.}"
     INFO "Detected OCP version: ${ocp_version}"
 
     # Construct the environment variable name based on OCP version
-    fbc_var_name="FBC_URL_4_${ocp_minor}"
+    fbc_var_name="FBC_URL_${ocp_major}_${ocp_minor}"
 
     # Get the FBC URL for this OCP version
     fbc_url="${!fbc_var_name}"
